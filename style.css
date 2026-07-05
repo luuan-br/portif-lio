@@ -1387,3 +1387,111 @@ strong { color: var(--text-primary); font-weight: 600; }
   color: #fff;
 }
 .whatsapp-float[hidden] { display: none; }
+
+/* =============================================
+   LGPD, BANNER DE COOKIES
+   ============================================= */
+.cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1300;
+  max-width: 440px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.cookie-banner__actions {
+  display: flex;
+  gap: 10px;
+}
+.cookie-banner .btn {
+  padding: 8px 20px;
+  font-size: 0.85rem;
+}
+@media (max-width: 600px) {
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+/* Links do rodapé */
+.footer__links {
+  margin-top: 10px;
+}
+.footer__links a {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.footer__links a:hover { color: var(--accent); }
+
+/* =============================================
+   PÁGINA LEGAL (Política de Privacidade)
+   ============================================= */
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 60px) 24px 80px;
+}
+.legal h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.legal__updated {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+.legal h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 40px 0 14px;
+  color: var(--text-primary);
+}
+.legal p,
+.legal li {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.legal p { margin-bottom: 14px; }
+.legal ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin-bottom: 14px;
+}
+.legal li { margin-bottom: 8px; }
+.legal__table-wrap { overflow-x: auto; }
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 16px 0;
+}
+.legal th,
+.legal td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+  color: var(--text-secondary);
+}
+.legal th {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  font-weight: 600;
+}
