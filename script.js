@@ -9,7 +9,10 @@
 // Número no formato DDI+DDD+número, só dígitos.
 // Enquanto vazio, os CTAs usam e-mail e o botão flutuante fica oculto.
 const WHATSAPP_NUMBER  = '5511973549511';
-const WHATSAPP_MESSAGE = 'Olá, Luan! Vi seu portfólio (luuan.dev.br) e gostaria de um orçamento.';
+const IS_EN = document.documentElement.lang.toLowerCase().startsWith('en');
+const WHATSAPP_MESSAGE = IS_EN
+  ? 'Hello, Luan! I saw your portfolio (luuan.dev.br) and would like a quote.'
+  : 'Olá, Luan! Vi seu portfólio (luuan.dev.br) e gostaria de um orçamento.';
 
 document.querySelectorAll('[data-whatsapp]').forEach(el => {
   if (WHATSAPP_NUMBER) {
@@ -136,5 +139,15 @@ filterBtns.forEach(btn => {
       card.hidden = !(filter === 'todos' || card.dataset.cat === filter);
     });
     trackEvent('project_filter', { filter_name: filter });
+  });
+});
+
+// ── Troca de idioma (PT/EN) ────────────────────
+document.querySelectorAll('.lang-toggle__opt:not(.is-active)').forEach(el => {
+  el.addEventListener('click', () => {
+    trackEvent('language_switch', {
+      from_language: document.documentElement.lang,
+      to_language: el.getAttribute('hreflang'),
+    });
   });
 });

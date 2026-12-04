@@ -24,7 +24,7 @@
 
   // ── Contexto da página ─────────────────────────
   var path = location.pathname.replace(/index\.html$/, '') || '/';
-  var pageType = /privacidade/.test(path) ? 'politica_privacidade' : 'home';
+  var pageType = /privacidade|privacy/.test(path) ? 'politica_privacidade' : 'home';
 
   // Parâmetros de campanha da URL (utm_*, gclid, fbclid)
   function campaignParams() {

@@ -46,6 +46,8 @@ TypeScript, JavaScript, PHP, Liquid, Dart; React, Next.js, Remix, React Router, 
 ## Páginas
 
 - [Página inicial](https://luuan.dev.br/): serviços, trabalhos, processo, perguntas frequentes e contato.
+- [English version](https://luuan.dev.br/en/): the same content in English (services, featured work, skills, experience, FAQ and contact).
+- [Privacy Policy, English](https://luuan.dev.br/en/privacy.html)
 - [Política de Privacidade](https://luuan.dev.br/privacidade.html): uso de cookies e tratamento de dados (LGPD).
 
 ## Perguntas frequentes
