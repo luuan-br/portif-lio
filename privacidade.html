@@ -48,9 +48,8 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -76,7 +75,7 @@
 
   <main class="legal">
     <h1>Política de Privacidade</h1>
-    <p class="legal__updated">Última atualização: 5 de julho de 2026</p>
+    <p class="legal__updated">Última atualização: 4 de dezembro de 2026</p>
 
     <p>
       Esta política explica, de forma transparente, como o site <strong>luuan.dev.br</strong> trata
@@ -141,11 +140,16 @@
       <a href="#" data-manage-cookies>Gerenciar cookies</a>, disponível também no rodapé do site,
       ou apagando os cookies nas configurações do seu navegador.
     </p>
+    <p>
+      O site também guarda no seu navegador (armazenamento local, que não são cookies) apenas a sua
+      escolha sobre cookies e a sua preferência de idioma. Essas informações ficam no seu aparelho e
+      não são enviadas a nenhum servidor.
+    </p>
 
     <h2>5. Compartilhamento de dados</h2>
     <p>Os dados de navegação são processados por operadores contratados pelo controlador:</p>
     <ul>
-      <li><strong>Google LLC:</strong> Google Analytics, Google Tag Manager e Google Fonts (a fonte do site é carregada dos servidores do Google, que recebem seu endereço IP para entregar o arquivo).</li>
+      <li><strong>Google LLC:</strong> Google Analytics e Google Tag Manager.</li>
       <li><strong>GitHub, Inc.:</strong> hospedagem do site (GitHub Pages), que registra logs técnicos de acesso.</li>
       <li><strong>Meta Platforms (WhatsApp):</strong> apenas se você optar por iniciar uma conversa pelos botões de WhatsApp, passando a valer a política de privacidade do WhatsApp.</li>
     </ul>

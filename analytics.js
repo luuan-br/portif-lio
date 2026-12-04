@@ -64,25 +64,29 @@
   };
 
   // ── scroll_depth ───────────────────────────────
-  var marks = [25, 50, 75, 100];
-  var fired = {};
-  var ticking = false;
-
-  function checkScroll() {
-    ticking = false;
-    var doc = document.documentElement;
-    var scrollable = doc.scrollHeight - window.innerHeight;
-    if (scrollable <= 0) return;
-    var pct = Math.round((window.scrollY / scrollable) * 100);
-    marks.forEach(function (m) {
-      if (pct >= m && !fired[m]) {
-        fired[m] = true;
-        trackEvent('scroll_depth', { percent_scrolled: m, page_type: pageType });
-      }
+  // Marcadores invisíveis a 25/50/75/100% da página, observados por IntersectionObserver
+  // (não lê dimensões do layout, então não causa reflow forçado).
+  function setupScrollDepth() {
+    if (!('IntersectionObserver' in window) || !document.body) return;
+    var body = document.body;
+    if (getComputedStyle(body).position === 'static') body.style.position = 'relative';
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var m = entry.target.getAttribute('data-depth');
+        io.unobserve(entry.target);
+        trackEvent('scroll_depth', { percent_scrolled: Number(m), page_type: pageType });
+      });
+    });
+    [25, 50, 75, 100].forEach(function (m) {
+      var s = document.createElement('div');
+      s.setAttribute('data-depth', m);
+      s.setAttribute('aria-hidden', 'true');
+      s.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden;' +
+        (m === 100 ? 'bottom:0;' : 'top:' + m + '%;');
+      body.appendChild(s);
+      io.observe(s);
     });
   }
-
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(checkScroll); }
-  }, { passive: true });
+  setupScrollDepth();
 })();

@@ -48,9 +48,8 @@
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -76,7 +75,7 @@
 
   <main class="legal">
     <h1>Privacy Policy</h1>
-    <p class="legal__updated">Last updated: July 5, 2026</p>
+    <p class="legal__updated">Last updated: December 4, 2026</p>
 
     <p>
       This policy explains, transparently, how the <strong>luuan.dev.br</strong> website handles
@@ -141,11 +140,16 @@
       <a href="#" data-manage-cookies>Manage cookies</a> link, also available in the site footer,
       or by deleting the cookies in your browser settings.
     </p>
+    <p>
+      The site also stores in your browser (local storage, which is not cookies) only your cookie
+      choice and your language preference. This information stays on your device and is not sent to
+      any server.
+    </p>
 
     <h2>5. Data sharing</h2>
     <p>Browsing data is processed by operators engaged by the controller:</p>
     <ul>
-      <li><strong>Google LLC:</strong> Google Analytics, Google Tag Manager and Google Fonts (the site font is loaded from Google servers, which receive your IP address to deliver the file).</li>
+      <li><strong>Google LLC:</strong> Google Analytics and Google Tag Manager.</li>
       <li><strong>GitHub, Inc.:</strong> site hosting (GitHub Pages), which records technical access logs.</li>
       <li><strong>Meta Platforms (WhatsApp):</strong> only if you choose to start a conversation through the WhatsApp buttons, in which case the WhatsApp privacy policy applies.</li>
     </ul>
