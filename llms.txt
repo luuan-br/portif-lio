@@ -1,0 +1,57 @@
+# Luan Silva, Desenvolvimento Web e Mobile
+
+> Desenvolvedor Fullstack Sênior (10+ anos, 60+ projetos entregues) que cria e mantém sites, e-commerces, sistemas web e aplicativos iOS/Android com React Native e Flutter. Atendimento 100% remoto para todo o Brasil, em português. Orçamento gratuito e sem compromisso.
+
+Nome completo: Luan Silva Sales. Premiado em 2021 como Profissional Digital do Ano em Programação Mobile (ABRADI Digitalks).
+
+## Contato
+
+- WhatsApp: +55 11 97354-9511 (https://wa.me/5511973549511)
+- E-mail: luuan.br@live.com
+- LinkedIn: https://www.linkedin.com/in/luuan-br/
+- GitHub: https://github.com/luuan-br
+- Resposta em até 24 horas úteis
+
+## Serviços
+
+- Sites e landing pages: institucionais, blogs e páginas de alta conversão (WordPress ou código sob medida).
+- Lojas virtuais e e-commerce: Shopify, VTEX e WooCommerce, com checkout, Pix, frete e integrações de ERP.
+- Aplicativos iOS e Android: React Native e Flutter, com publicação na App Store e na Google Play.
+- Sistemas web e integrações: painéis, dashboards, CRMs, automações e APIs REST/GraphQL (pagamentos, ERPs, WhatsApp, IA).
+- Manutenção e evolução: assume projetos de outros desenvolvedores, corrige e evolui, inclusive com planos mensais de suporte.
+
+## Trabalhos em destaque
+
+- [Ultragaz, Ecossistema Digital](https://www.ultragaz.com.br): três sites WordPress integrados (institucional, empresas e revendas) para o Grupo Ultra, com JetEngine e Elementor Pro customizado.
+- [Chef&Nutri, Loja Virtual](https://chefenutri.com.br): loja de alimentos congelados sem glúten e sem lactose, com campanhas sazonais, cupom de primeira compra e encomendas pelo WhatsApp (WordPress, WooCommerce).
+- [Casa Cheia: Restaurante Tycoon](https://play.google.com/store/apps/details?id=com.casacheia.jogo): app próprio publicado na Google Play, jogo de restaurante em pixel art isométrica, compra única, sem anúncios e offline (Godot 4, GDScript).
+
+## Experiência
+
+- Desenvolvedor Fullstack Sênior (6+ anos, atual), em agência de desenvolvimento digital: liderança técnica e entrega de ponta a ponta. 17+ Shopify Apps (Remix e React Router 7), 6+ Checkout Extensions, 13+ temas Shopify, 11+ projetos WordPress, 8 projetos VTEX IO, APIs em Node.js e infraestrutura com Docker e Linux.
+- Desenvolvedor Fullstack (primeiros 4 anos): React com Redux, WordPress customizado, integrações de APIs e e-commerce, sistemas de fidelidade.
+
+## Marcas atendidas
+
+Ultragaz, Madesa, OU, Chef&Nutri, Caderno Inteligente, Gerioox, Enjoy Snacks, Haight, Monama, Brausfight, Blog Edona, Biota (FEUSP/USP) e Relissan.
+
+## Outros projetos
+
+Shopify Apps (Madesa Operations Hub, Quiz, Hotspots, Pix com Pagar.me, Kits Virtuais, Promoções com Functions, Lucrative Customer App), Checkout Extension de CEP dinâmico, temas Shopify (Aurora, Ouro Pharma e mais de 10 outros), WordPress (APCEF, Aminoagro e Dimicron), VTEX IO (Aurora Storefront, T2A), Node.js (PDV Vinícola Aurora, API Gateway Gnatus, servidor multiplayer), React Native (Hora do Remédio, Audio Recorder), Electron (Audio Isolator) e CircuLearn (Next.js com IA).
+
+## Stack
+
+TypeScript, JavaScript, PHP, Liquid, Dart; React, Next.js, Remix, React Router, Vue.js, Tailwind; React Native, Flutter, Expo, Electron; Node.js, Express, GraphQL, Prisma, Socket.io, OpenAI API; Shopify (Apps, Themes, Checkout Extensions), VTEX IO, WordPress, WooCommerce; PostgreSQL, MySQL, Redis; Docker, PM2, Linux; Clean Architecture, SOLID, DDD; Godot.
+
+## Páginas
+
+- [Página inicial](https://luuan.dev.br/): serviços, trabalhos, processo, perguntas frequentes e contato.
+- [Política de Privacidade](https://luuan.dev.br/privacidade.html): uso de cookies e tratamento de dados (LGPD).
+
+## Perguntas frequentes
+
+- Quanto custa? Cada projeto é único, por isso o orçamento é gratuito e traz valor fechado e prazo claro.
+- Prazo? Landing pages em 1 a 2 semanas; sites institucionais e lojas virtuais em 2 a 6 semanas; sistemas e apps variam conforme o escopo.
+- Faz manutenção em projetos de terceiros? Sim, inclusive projetos lentos, com bugs ou abandonados.
+- React Native ou Flutter? Ambos geram apps iOS e Android com um único código; a escolha depende das integrações, da equipe de manutenção e dos recursos nativos.
+- Atende todo o Brasil? Sim, 100% remoto.

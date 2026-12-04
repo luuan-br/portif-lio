@@ -2,16 +2,12 @@
    PORTFOLIO SCRIPT
    ============================================= */
 
-// ── Analytics: eventos via GTM dataLayer ───────
-function trackEvent(eventName, params) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
-}
+// ── Analytics (GTM dataLayer) ──────────────────
+// trackEvent(), trackLead(), page_view e scroll_depth vêm do analytics.js
 
 // ── WhatsApp ───────────────────────────────────
-// Preencha com seu número no formato DDI+DDD+número, só dígitos.
-// Ex.: '5511999998888'. Enquanto vazio, os CTAs usam e-mail e o
-// botão flutuante fica oculto.
+// Número no formato DDI+DDD+número, só dígitos.
+// Enquanto vazio, os CTAs usam e-mail e o botão flutuante fica oculto.
 const WHATSAPP_NUMBER  = '5511973549511';
 const WHATSAPP_MESSAGE = 'Olá, Luan! Vi seu portfólio (luuan.dev.br) e gostaria de um orçamento.';
 
@@ -21,145 +17,53 @@ document.querySelectorAll('[data-whatsapp]').forEach(el => {
     el.target = '_blank';
     el.rel = 'noopener';
     el.hidden = false;
-    const wrapper = el.closest('.contact__item--whatsapp');
-    if (wrapper) wrapper.hidden = false;
   }
 });
 
-// ── Nav scroll effect ──────────────────────────
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
-// ── Mobile nav toggle ──────────────────────────
-const navToggle = document.getElementById('navToggle');
-const navLinks  = document.getElementById('navLinks');
-
-navToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', isOpen);
-  const spans = navToggle.querySelectorAll('span');
-  if (isOpen) {
-    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-    spans[1].style.opacity = '0';
-    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-  } else {
-    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-  }
-});
-
-// Close menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', false);
-    navToggle.querySelectorAll('span').forEach(s => {
-      s.style.transform = '';
-      s.style.opacity = '';
-    });
-  });
-});
-
-// ── Intersection Observer — reveal animation ──
-const revealEls = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(
+// ── Reveal on scroll ───────────────────────────
+const revealEls = document.querySelectorAll('[data-reveal]');
+const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
     });
   },
-  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  { threshold: 0.06, rootMargin: '0px 0px -6% 0px' }
 );
-revealEls.forEach(el => observer.observe(el));
+revealEls.forEach(el => revealObserver.observe(el));
 
-// ── Project filter ─────────────────────────────
-const filterBtns   = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filter = btn.dataset.filter;
-    trackEvent('project_filter', { filter_name: filter });
-    projectCards.forEach(card => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('hidden', !match);
-
-      // Re-trigger animation
-      if (match) {
-        card.classList.remove('visible');
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => card.classList.add('visible'));
-        });
-      }
-    });
-  });
-});
-
-// ── Smooth active nav link highlight ──────────
-const sections = document.querySelectorAll('section[id]');
-const navAnchorLinks = document.querySelectorAll('.nav__links a[href^="#"]');
-
+// ── Analytics: visualização de seções ──────────
 const viewedSections = new Set();
-
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
-        if (!viewedSections.has(id)) {
+        if (id && !viewedSections.has(id)) {
           viewedSections.add(id);
           trackEvent('section_view', { section_id: id });
         }
-        navAnchorLinks.forEach(a => {
-          a.style.color = a.getAttribute('href') === `#${id}`
-            ? 'var(--text-primary)'
-            : '';
-        });
       }
     });
   },
-  { threshold: 0.4 }
+  { threshold: 0.3 }
 );
-sections.forEach(s => sectionObserver.observe(s));
-
-// ── Typing effect on code card ─────────────────
-(function typingEffect() {
-  const cursor = document.querySelector('.cursor');
-  if (!cursor) return;
-  // cursor blink is handled by CSS animation, nothing extra needed
-})();
-
-// ── Stat counter animation ─────────────────────
-function animateCounter(el, target, suffix = '') {
-  const duration = 1200;
-  const start    = performance.now();
-  const update   = (time) => {
-    const progress = Math.min((time - start) / duration, 1);
-    const eased    = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-    el.textContent = Math.floor(eased * target) + suffix;
-    if (progress < 1) requestAnimationFrame(update);
-  };
-  requestAnimationFrame(update);
-}
+document.querySelectorAll('section[id], header[id]').forEach(s => sectionObserver.observe(s));
 
 // ── Analytics: cliques de conversão ────────────
 
-// WhatsApp (botão flutuante, seção de contato e CTAs)
+// WhatsApp (botão flutuante, contato e CTAs)
 document.querySelectorAll('[data-whatsapp]').forEach(el => {
   el.addEventListener('click', () => {
     const section = el.closest('section');
-    trackEvent('whatsapp_click', {
-      link_location: el.classList.contains('whatsapp-float')
-        ? 'botao_flutuante'
-        : (section ? section.id : 'geral'),
-    });
+    const location_ = el.classList.contains('whatsapp-float')
+      ? 'botao_flutuante'
+      : (section ? section.id : 'geral');
+    trackEvent('whatsapp_click', { link_location: location_ });
+    trackLead('whatsapp', { link_location: location_, cta_text: el.textContent.trim() });
   });
 });
 
@@ -167,28 +71,33 @@ document.querySelectorAll('[data-whatsapp]').forEach(el => {
 document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
   el.addEventListener('click', () => {
     const section = el.closest('section');
-    trackEvent('email_click', { link_location: section ? section.id : 'geral' });
+    const location_ = section ? section.id : 'geral';
+    trackEvent('email_click', { link_location: location_ });
+    trackLead('email', { link_location: location_, cta_text: el.textContent.trim() });
   });
 });
 
 // CTAs que levam ao contato (pedido de orçamento)
 document.querySelectorAll('a[href="#contato"]').forEach(el => {
   el.addEventListener('click', () => {
-    const section = el.closest('section');
+    const section = el.closest('section, header, nav');
     trackEvent('cta_orcamento_click', {
       cta_text: el.textContent.trim(),
-      link_location: section ? section.id : 'nav',
+      link_location: section ? (section.id || section.className.split(' ')[0]) : 'geral',
     });
   });
 });
 
-// Cards de clientes/projetos (links externos)
-document.querySelectorAll('a.client-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const title = card.querySelector('h4');
+// Links externos dos projetos em destaque (site ou app na Google Play)
+document.querySelectorAll('a.work-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const item = link.closest('.work-item');
+    const title = item ? item.querySelector('.work-item__title') : null;
     trackEvent('portfolio_click', {
-      client_name: title ? title.textContent.trim() : '',
-      link_url: card.href,
+      client_name: link.dataset.project || (title ? title.textContent.trim() : ''),
+      project_title: title ? title.textContent.trim() : '',
+      project_type: link.dataset.projectType || 'site',
+      link_url: link.href,
     });
   });
 });
@@ -212,20 +121,20 @@ document.querySelectorAll('.faq__item').forEach(item => {
   });
 });
 
-const statsWrapper = document.querySelector('.hero__stats');
-if (statsWrapper) {
-  const statNumbers = statsWrapper.querySelectorAll('.stat__number');
-  const targets = [10, 60, 6];
-  const suffixes = ['+', '+', ''];
-
-  const statsObserver = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting) {
-        statNumbers.forEach((el, i) => animateCounter(el, targets[i], suffixes[i]));
-        statsObserver.disconnect();
-      }
-    },
-    { threshold: 0.8 }
-  );
-  statsObserver.observe(statsWrapper);
-}
+// ── Filtro de projetos ("Mais do portfólio") ───
+const filterBtns = document.querySelectorAll('.filter-btn');
+const moreCards = document.querySelectorAll('.more-card[data-cat]');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    moreCards.forEach(card => {
+      card.hidden = !(filter === 'todos' || card.dataset.cat === filter);
+    });
+    trackEvent('project_filter', { filter_name: filter });
+  });
+});

@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://luuan.dev.br/</loc>
-    <lastmod>2026-07-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://luuan.dev.br/img/ultragaz.webp</image:loc>
+      <image:title>Site da Ultragaz, ecossistema WordPress</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luuan.dev.br/img/chefenutri.webp</image:loc>
+      <image:title>Chef&amp;Nutri, loja virtual de alimentos saudáveis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luuan.dev.br/img/casa-cheia.webp</image:loc>
+      <image:title>Casa Cheia, jogo de restaurante para Android</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://luuan.dev.br/privacidade.html</loc>
