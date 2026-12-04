@@ -145,9 +145,107 @@ filterBtns.forEach(btn => {
 // ── Troca de idioma (PT/EN) ────────────────────
 document.querySelectorAll('.lang-toggle__opt:not(.is-active)').forEach(el => {
   el.addEventListener('click', () => {
+    const to = (el.getAttribute('hreflang') || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    // Lembra a escolha: a detecção automática de idioma não age mais nas próximas visitas
+    try { localStorage.setItem('lang-pref', to); } catch (e) {}
     trackEvent('language_switch', {
       from_language: document.documentElement.lang,
       to_language: el.getAttribute('hreflang'),
     });
   });
 });
+
+// ── Navegação por agentes de IA (WebMCP, experimental) ──
+// Em navegadores com `navigator.modelContext` (WebMCP), expõe ações do site como ferramentas
+// que um agente pode chamar direto, sem precisar "adivinhar" a interface. Nos demais, não faz nada.
+(function registerAgentTools() {
+  const mc = navigator.modelContext;
+  if (!mc || typeof mc.registerTool !== 'function') return;
+
+  const reply = (obj) => ({ content: [{ type: 'text', text: typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2) }] });
+  const txt = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+  const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg || WHATSAPP_MESSAGE)}`;
+  const track = (name) => trackEvent('agent_tool_call', { tool_name: name });
+
+  const tools = [
+    {
+      name: 'list_services',
+      description: IS_EN
+        ? 'List the services offered by Luan Silva (websites, e-commerce, apps, web systems, integrations, maintenance).'
+        : 'Lista os serviços oferecidos por Luan Silva (sites, e-commerce, apps, sistemas web, integrações, manutenção).',
+      inputSchema: { type: 'object', properties: {} },
+      execute: async () => {
+        track('list_services');
+        return reply([...document.querySelectorAll('.service-row')].map((r) => ({
+          service: txt(r.querySelector('h3')), description: txt(r.querySelector('p')),
+        })));
+      },
+    },
+    {
+      name: 'list_projects',
+      description: IS_EN
+        ? 'List portfolio projects. scope "featured" returns the 3 highlighted projects; "all" also returns the other projects.'
+        : 'Lista os projetos do portfólio. scope "featured" retorna os 3 destaques; "all" inclui também os demais projetos.',
+      inputSchema: { type: 'object', properties: { scope: { type: 'string', enum: ['featured', 'all'] } } },
+      execute: async (input) => {
+        track('list_projects');
+        const featured = [...document.querySelectorAll('.work-item')].map((i) => ({
+          title: txt(i.querySelector('.work-item__title')), category: txt(i.querySelector('.work-item__cat')),
+          description: txt(i.querySelector('.work-item__blurb')), url: (i.querySelector('.work-link') || {}).href || null,
+        }));
+        if (input && input.scope === 'featured') return reply(featured);
+        const others = [...document.querySelectorAll('.more-card')].map((c) => ({
+          title: txt(c.querySelector('.more-card__title')), category: txt(c.querySelector('.more-card__cat')),
+          description: txt(c.querySelector('.more-card__desc')),
+        }));
+        return reply({ featured, others });
+      },
+    },
+    {
+      name: 'get_quote_links',
+      description: IS_EN
+        ? 'Get the WhatsApp and email links to request a free, no-obligation quote. Optionally pass a short project description to prefill the message.'
+        : 'Retorna os links de WhatsApp e e-mail para pedir um orçamento gratuito e sem compromisso. Opcionalmente recebe uma breve descrição do projeto para pré-preencher a mensagem.',
+      inputSchema: { type: 'object', properties: { project_description: { type: 'string' } } },
+      execute: async (input) => {
+        track('get_quote_links');
+        const d = input && input.project_description ? input.project_description.trim() : '';
+        const msg = d ? `${WHATSAPP_MESSAGE} ${IS_EN ? 'Project: ' : 'Projeto: '}${d}` : WHATSAPP_MESSAGE;
+        return reply({
+          whatsapp: waUrl(msg),
+          email: 'mailto:luuan.br@live.com?subject=' + encodeURIComponent(IS_EN ? 'Project quote request' : 'Orçamento de projeto') + (d ? '&body=' + encodeURIComponent(d) : ''),
+          linkedin: 'https://www.linkedin.com/in/luuan-br/',
+          response_time: IS_EN ? 'Within 24 business hours' : 'Em até 24 horas úteis',
+        });
+      },
+    },
+    {
+      name: 'go_to_section',
+      description: IS_EN
+        ? 'Scroll the page to a section: trabalhos (featured work), servicos (services), sobre (about), habilidades (skills), experiencia (experience), clientes (clients), faq, contato (contact).'
+        : 'Rola a página até uma seção: trabalhos, servicos, sobre, habilidades, experiencia, clientes, faq, contato.',
+      inputSchema: { type: 'object', properties: { section_id: { type: 'string', enum: ['trabalhos', 'servicos', 'sobre', 'habilidades', 'experiencia', 'clientes', 'faq', 'contato'] } }, required: ['section_id'] },
+      execute: async (input) => {
+        track('go_to_section');
+        const el = input && document.getElementById(input.section_id);
+        if (!el) return reply('Section not found');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return reply('OK');
+      },
+    },
+    {
+      name: 'switch_language',
+      description: IS_EN ? 'Switch the site language between Portuguese (pt) and English (en).' : 'Troca o idioma do site entre português (pt) e inglês (en).',
+      inputSchema: { type: 'object', properties: { language: { type: 'string', enum: ['pt', 'en'] } }, required: ['language'] },
+      execute: async (input) => {
+        track('switch_language');
+        const link = document.querySelector(`.lang-toggle__opt[hreflang^="${input && input.language === 'pt' ? 'pt' : 'en'}"]`);
+        if (!link || link.classList.contains('is-active')) return reply('Already in this language');
+        link.click();
+        return reply('Switching language');
+      },
+    },
+  ];
+
+  tools.forEach((tool) => { try { mc.registerTool(tool); } catch (e) { /* ferramenta já registrada ou API diferente */ } });
+})();

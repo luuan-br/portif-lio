@@ -57,3 +57,9 @@ TypeScript, JavaScript, PHP, Liquid, Dart; React, Next.js, Remix, React Router, 
 - Faz manutenção em projetos de terceiros? Sim, inclusive projetos lentos, com bugs ou abandonados.
 - React Native ou Flutter? Ambos geram apps iOS e Android com um único código; a escolha depende das integrações, da equipe de manutenção e dos recursos nativos.
 - Atende todo o Brasil? Sim, 100% remoto.
+
+## Para agentes de IA
+
+- O site é HTML estático e legível sem JavaScript, com marcos semânticos (main, section com aria-labelledby, nav, footer) e ids estáveis: trabalhos, servicos, sobre, habilidades, experiencia, clientes, faq, contato.
+- Em navegadores com WebMCP (navigator.modelContext), a página registra ferramentas: list_services, list_projects, get_quote_links, go_to_section e switch_language.
+- Para pedir orçamento, o caminho mais direto é o WhatsApp (https://wa.me/5511973549511) ou o e-mail luuan.br@live.com.

@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Idioma automático: na 1ª visita leva ao idioma do navegador; a escolha no seletor PT | EN é lembrada -->
+  <script>
+    (function () {
+      try {
+        if (/bot|crawl|spider|slurp|lighthouse|pagespeed|headless|gtmetrix|preview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent)) return;
+        var page = document.documentElement.lang.toLowerCase().indexOf('en') === 0 ? 'en' : 'pt';
+        var pref = null;
+        try { pref = localStorage.getItem('lang-pref'); } catch (e) {}
+        var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'pt').toLowerCase();
+        var want = (pref === 'pt' || pref === 'en') ? pref : (nav.indexOf('pt') === 0 ? 'pt' : 'en');
+        if (want !== page) location.replace((want === 'en' ? 'en/' : '../') + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- LGPD: Consent Mode v2, cookies de análise bloqueados até o consentimento -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -219,10 +234,12 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -288,7 +305,7 @@
             <span class="code-card__dot code-card__dot--g"></span>
             <span class="code-card__file">dev.ts</span>
           </div>
-<pre class="code-card__code"><code><span class="k">const</span> <span class="v">projeto</span> = {
+<pre class="code-card__code" tabindex="0" role="region" aria-label="Código de exemplo, dev.ts"><code><span class="k">const</span> <span class="v">projeto</span> = {
   <span class="p">servicos</span>: [
     <span class="s">"Sites"</span>, <span class="s">"E-commerce"</span>,
     <span class="s">"Sistemas Web"</span>, <span class="s">"Apps Mobile"</span>,
@@ -318,11 +335,11 @@
   </div>
 
   <!-- TRABALHOS -->
-  <section class="work" id="trabalhos">
+  <section class="work" id="trabalhos" aria-labelledby="trabalhos-title">
     <div class="work__head" data-reveal>
       <div>
         <span class="kicker">Trabalhos em destaque</span>
-        <h2 class="sec-title">Projetos reais que resolveram <span class="accent-serif">problemas reais</span></h2>
+        <h2 class="sec-title" id="trabalhos-title">Projetos reais que resolveram <span class="accent-serif">problemas reais</span></h2>
       </div>
       <div class="work__count">03 selecionados · 60+ no total</div>
     </div>
@@ -332,7 +349,7 @@
       <article class="work-item" data-reveal>
         <div class="work-item__media">
           <div class="shot shot--wide">
-            <img src="img/ultragaz.webp" width="1200" height="557" loading="lazy" decoding="async"
+            <img src="img/ultragaz.webp" srcset="img/ultragaz-640.webp 640w, img/ultragaz.webp 1200w" sizes="(max-width: 900px) 92vw, 600px" width="1200" height="557" loading="lazy" decoding="async"
                  alt="Página inicial do site da Ultragaz, com banner de pedido de botijão pelo site" />
           </div>
         </div>
@@ -349,14 +366,14 @@
             <span class="chip">Elementor</span>
             <span class="chip">JetEngine</span>
           </div>
-          <a href="https://www.ultragaz.com.br" target="_blank" rel="noopener" class="work-link" data-project="Ultragaz" data-project-type="site">Ver projeto <span class="arrow">↗</span></a>
+          <a href="https://www.ultragaz.com.br" target="_blank" rel="noopener" class="work-link" aria-label="Ver projeto Ultragaz (abre em nova aba)" data-project="Ultragaz" data-project-type="site">Ver projeto <span class="arrow">↗</span></a>
         </div>
       </article>
 
       <article class="work-item work-item--flip" data-reveal>
         <div class="work-item__media">
           <div class="shot shot--wide">
-            <img src="img/chefenutri.webp" width="1200" height="611" loading="lazy" decoding="async"
+            <img src="img/chefenutri.webp" srcset="img/chefenutri-640.webp 640w, img/chefenutri.webp 1200w" sizes="(max-width: 900px) 92vw, 600px" width="1200" height="611" loading="lazy" decoding="async"
                  alt="Página inicial da loja virtual Chef&amp;Nutri, com salgados sem glúten e sem lactose para a ceia de Natal" />
           </div>
         </div>
@@ -373,14 +390,14 @@
             <span class="chip">PHP</span>
             <span class="chip">WhatsApp</span>
           </div>
-          <a href="https://chefenutri.com.br" target="_blank" rel="noopener" class="work-link" data-project="Chef&amp;Nutri" data-project-type="site">Ver projeto <span class="arrow">↗</span></a>
+          <a href="https://chefenutri.com.br" target="_blank" rel="noopener" class="work-link" aria-label="Ver projeto Chef&amp;Nutri (abre em nova aba)" data-project="Chef&amp;Nutri" data-project-type="site">Ver projeto <span class="arrow">↗</span></a>
         </div>
       </article>
 
       <article class="work-item" data-reveal>
         <div class="work-item__media">
           <div class="shot shot--wide">
-            <img src="img/casa-cheia.webp" width="1200" height="660" loading="lazy" decoding="async"
+            <img src="img/casa-cheia.webp" srcset="img/casa-cheia-640.webp 640w, img/casa-cheia.webp 1200w" sizes="(max-width: 900px) 92vw, 600px" width="1200" height="660" loading="lazy" decoding="async"
                  alt="Casa Cheia, jogo de restaurante em pixel art isométrica para Android" />
           </div>
         </div>
@@ -397,7 +414,7 @@
             <span class="chip">Android</span>
             <span class="chip">Google Play</span>
           </div>
-          <a href="https://play.google.com/store/apps/details?id=com.casacheia.jogo" target="_blank" rel="noopener" class="work-link" data-project="Casa Cheia" data-project-type="app">Ver na Google Play <span class="arrow">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.casacheia.jogo" target="_blank" rel="noopener" class="work-link" aria-label="Ver Casa Cheia na Google Play (abre em nova aba)" data-project="Casa Cheia" data-project-type="app">Ver na Google Play <span class="arrow">↗</span></a>
         </div>
       </article>
 
@@ -557,11 +574,11 @@
   </section>
 
   <!-- SERVIÇOS -->
-  <section class="paper" id="servicos">
+  <section class="paper" id="servicos" aria-labelledby="servicos-title">
     <div class="paper__inner">
       <div class="sec-head" data-reveal>
         <span class="kicker">O que eu faço por você</span>
-        <h2 class="sec-title">Desenvolvimento completo, <span class="accent-serif">um só responsável</span></h2>
+        <h2 class="sec-title" id="servicos-title">Desenvolvimento completo, <span class="accent-serif">um só responsável</span></h2>
       </div>
 
       <div class="services">
@@ -603,22 +620,22 @@
         <div class="steps">
           <div class="step">
             <div class="step__n">01</div>
-            <h4>Conversa inicial</h4>
+            <h3>Conversa inicial</h3>
             <p>Você me conta a ideia ou o problema, sem compromisso.</p>
           </div>
           <div class="step">
             <div class="step__n">02</div>
-            <h4>Proposta clara</h4>
+            <h3>Proposta clara</h3>
             <p>Escopo, prazo e valor fechados, sem surpresas no caminho.</p>
           </div>
           <div class="step">
             <div class="step__n">03</div>
-            <h4>Desenvolvimento</h4>
+            <h3>Desenvolvimento</h3>
             <p>Entregas frequentes para você acompanhar de perto.</p>
           </div>
           <div class="step">
             <div class="step__n">04</div>
-            <h4>Entrega &amp; suporte</h4>
+            <h3>Entrega &amp; suporte</h3>
             <p>Publicação, treinamento e manutenção contínua se precisar.</p>
           </div>
         </div>
@@ -627,11 +644,11 @@
   </section>
 
   <!-- SOBRE -->
-  <section class="about" id="sobre" data-reveal>
+  <section class="about" id="sobre" aria-labelledby="sobre-title" data-reveal>
     <div class="about__grid">
       <div>
         <span class="kicker">Quem vai cuidar do seu projeto</span>
-        <h2>Você fala direto com quem <span class="accent-serif">desenvolve</span>.</h2>
+        <h2 id="sobre-title">Você fala direto com quem <span class="accent-serif">desenvolve</span>.</h2>
         <p>Sou <strong>Luan Silva Sales</strong>, desenvolvedor Fullstack com mais de 10 anos de experiência na construção de produtos digitais, dos quais mais de 6 como Sênior. Trabalho com múltiplos clientes e segmentos, sempre entregando soluções completas, do banco de dados à interface do usuário.</p>
         <p>Ao longo da carreira atuei em mais de 60 projetos em e-commerce, fidelidade, saúde, alimentos, agronegócio, educação, moda e serviços. Tenho experiência configurando servidores Linux, gerenciando infraestrutura com Docker e realizando deploys em produção.</p>
         <p>Hoje atendo empresas e empreendedores que precisam <strong>tirar um projeto do papel</strong> ou <strong>manter e evoluir</strong> um site, sistema ou aplicativo que já existe. Sem intermediários, com prazo e orçamento claros. Atendimento 100% remoto para todo o Brasil.</p>
@@ -672,10 +689,10 @@
   </section>
 
   <!-- HABILIDADES -->
-  <section class="skills" id="habilidades">
+  <section class="skills" id="habilidades" aria-labelledby="habilidades-title">
     <div class="sec-head" data-reveal>
       <span class="kicker">Habilidades</span>
-      <h2 class="sec-title">Stack <span class="accent-serif">técnico</span></h2>
+      <h2 class="sec-title" id="habilidades-title">Stack <span class="accent-serif">técnico</span></h2>
     </div>
     <div class="skills__grid" data-reveal>
       <div class="skill-group">
@@ -718,10 +735,10 @@
   </section>
 
   <!-- EXPERIÊNCIA -->
-  <section class="exp" id="experiencia">
+  <section class="exp" id="experiencia" aria-labelledby="experiencia-title">
     <div class="sec-head" data-reveal>
       <span class="kicker">Experiência</span>
-      <h2 class="sec-title">Trajetória <span class="accent-serif">profissional</span></h2>
+      <h2 class="sec-title" id="experiencia-title">Trajetória <span class="accent-serif">profissional</span></h2>
     </div>
     <div class="exp__list">
       <article class="exp-item" data-reveal>
@@ -767,10 +784,10 @@
   </section>
 
   <!-- CLIENTES -->
-  <section class="brands" id="clientes">
+  <section class="brands" id="clientes" aria-labelledby="clientes-title">
     <div class="sec-head" data-reveal>
       <span class="kicker">Grandes clientes</span>
-      <h2 class="sec-title">Marcas que já tiveram <span class="accent-serif">produtos digitais</span> desenvolvidos por mim</h2>
+      <h2 class="sec-title" id="clientes-title">Marcas que já tiveram <span class="accent-serif">produtos digitais</span> desenvolvidos por mim</h2>
     </div>
     <div class="brands__grid" data-reveal>
       <div class="brand-card">
@@ -842,10 +859,10 @@
   </section>
 
   <!-- FAQ -->
-  <section class="faq" id="faq">
+  <section class="faq" id="faq" aria-labelledby="faq-title">
     <div class="sec-head" data-reveal>
       <span class="kicker">Dúvidas frequentes</span>
-      <h2 class="sec-title">Perguntas antes de <span class="accent-serif">contratar</span></h2>
+      <h2 class="sec-title" id="faq-title">Perguntas antes de <span class="accent-serif">contratar</span></h2>
     </div>
     <div class="faq__list" data-reveal>
       <details class="faq__item">
@@ -872,11 +889,11 @@
   </section>
 
   <!-- CONTATO -->
-  <section class="contact" id="contato" data-reveal>
+  <section class="contact" id="contato" aria-labelledby="contato-title" data-reveal>
     <div class="contact__panel">
       <div class="contact__inner">
         <span class="kicker">Vamos conversar</span>
-        <h2 class="contact__title">Conte sua ideia e receba um <span class="accent-serif">orçamento sem compromisso</span></h2>
+        <h2 class="contact__title" id="contato-title">Conte sua ideia e receba um <span class="accent-serif">orçamento sem compromisso</span></h2>
         <p class="contact__sub">Seja um projeto novo ou a manutenção de algo que já existe. Respondo em até 24 horas úteis.</p>
         <div class="contact__cta">
           <a data-whatsapp href="mailto:luuan.br@live.com?subject=Or%C3%A7amento%20de%20projeto" class="btn btn--primary">Solicitar orçamento</a>

@@ -1,4 +1,40 @@
 /* =============================================
+   FONTES (hospedadas no próprio site, sem Google Fonts)
+   ============================================= */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/space-grotesk.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('fonts/geist-mono.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/instrument-serif.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/instrument-serif-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* =============================================
    RESET & BASE
    ============================================= */
 *, *::before, *::after {
@@ -15,11 +51,13 @@
 
   --accent: #3d5afe;
   --accent-soft: rgba(61, 90, 254, 0.16);
+  --accent-text: #7c8fff;   /* texto sobre fundo escuro (contraste 6,7:1) */
+  --accent-ink: #2540e0;    /* texto sobre fundo "papel" (contraste 6:1) */
 
   --text: #f1efe9;
   --muted: #a7a7ad;
-  --dim: #6a6a72;
-  --faint: #4a4a50;
+  --dim: #8e8e96;
+  --faint: #8e8e96;
 
   --paper: #efe9dd;
   --ink: #16150f;
@@ -55,6 +93,13 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+
+/* Links no meio de texto precisam de um indicador além da cor */
+.legal a, .cookie-banner p a, .footer a, .faq__item p a, .about p a, .exp-item p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
 ul { list-style: none; }
 strong { color: var(--text); font-weight: 600; }
 
@@ -70,7 +115,7 @@ strong { color: var(--text); font-weight: 600; }
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: -0.01em;
 }
 
@@ -80,7 +125,7 @@ strong { color: var(--text); font-weight: 600; }
   font-size: 12.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   display: block;
   margin-bottom: 16px;
 }
@@ -440,7 +485,7 @@ strong { color: var(--text); font-weight: 600; }
   align-items: center;
 }
 .marquee__item .sep {
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 22px;
 }
 @keyframes lu-marq {
@@ -498,7 +543,7 @@ strong { color: var(--text); font-weight: 600; }
   font-family: var(--font-serif);
   font-size: clamp(40px, 5vw, 72px);
   line-height: 0.8;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .work-item__cat {
   font-family: var(--font-mono);
@@ -550,8 +595,8 @@ strong { color: var(--text); font-weight: 600; }
   transition: color 0.2s, border-color 0.2s;
 }
 .work-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 .work-link .arrow { font-family: var(--font-mono); }
 
@@ -604,7 +649,7 @@ strong { color: var(--text); font-weight: 600; }
   font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .more-card__title {
   font-size: 17px;
@@ -631,6 +676,10 @@ strong { color: var(--text); font-weight: 600; }
   background: var(--paper);
   color: var(--ink);
 }
+.paper .kicker,
+.paper .accent-serif,
+.paper .service-row__num,
+.paper .step__n { color: var(--accent-ink); }
 .paper__inner {
   max-width: var(--max-w);
   margin: 0 auto;
@@ -656,7 +705,7 @@ strong { color: var(--text); font-weight: 600; }
 .service-row__num {
   font-family: var(--font-serif);
   font-size: clamp(28px, 3vw, 42px);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
 }
 .service-row h3 {
@@ -686,10 +735,10 @@ strong { color: var(--text); font-weight: 600; }
 .step__n {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 14px;
 }
-.step h4 {
+.step h3 {
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -762,7 +811,7 @@ strong { color: var(--text); font-weight: 600; }
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 6px;
 }
 .award-card__title {
@@ -816,7 +865,7 @@ strong { color: var(--text); font-weight: 600; }
   font-weight: 400;
   font-size: clamp(34px, 3.6vw, 48px);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hero__stats span {
   font-family: var(--font-mono);
@@ -855,7 +904,7 @@ strong { color: var(--text); font-weight: 600; }
   font-weight: 400;
   font-size: clamp(36px, 4vw, 52px);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 14px;
 }
 .about .number-card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
@@ -890,7 +939,7 @@ strong { color: var(--text); font-weight: 600; }
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
   margin-bottom: 16px;
 }
@@ -918,7 +967,7 @@ strong { color: var(--text); font-weight: 600; }
   font-family: var(--font-serif);
   font-size: clamp(32px, 3.4vw, 46px);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .exp-item__when em {
   font-family: var(--font-mono);
@@ -1006,7 +1055,7 @@ strong { color: var(--text); font-weight: 600; }
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 .filter-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.35); }
-.filter-btn.is-active { color: #fff; background: var(--accent); border-color: var(--accent); }
+.filter-btn.is-active { color: #fff; background: var(--accent); border-color: var(--accent-text); }
 .more-card[hidden] { display: none; }
 .more-card__desc { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
 .more-card { min-height: 0; }
@@ -1062,7 +1111,7 @@ strong { color: var(--text); font-weight: 600; }
   font-family: var(--font-mono);
   font-size: 1.3rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   transition: transform 0.25s;
 }
 .faq__item[open] summary::after {
@@ -1141,7 +1190,7 @@ strong { color: var(--text); font-weight: 600; }
   color: var(--muted);
   transition: color 0.2s;
 }
-.contact__links a:hover { color: var(--accent); }
+.contact__links a:hover { color: var(--accent-text); }
 .contact__links a[hidden] { display: none; }
 
 /* =============================================
@@ -1166,8 +1215,8 @@ strong { color: var(--text); font-weight: 600; }
   font-size: 13px;
   color: var(--dim);
 }
-.footer a:hover { color: var(--accent); }
-.footer .heart { color: var(--accent); }
+.footer a:hover { color: var(--accent-text); }
+.footer .heart { color: var(--accent-text); }
 
 /* =============================================
    REVEAL
@@ -1230,7 +1279,7 @@ strong { color: var(--text); font-weight: 600; }
   line-height: 1.6;
   margin-bottom: 14px;
 }
-.cookie-banner a { color: var(--accent); }
+.cookie-banner a { color: var(--accent-text); }
 .cookie-banner__actions {
   display: flex;
   gap: 10px;
@@ -1273,7 +1322,7 @@ strong { color: var(--text); font-weight: 600; }
   line-height: 1.75;
 }
 .legal p { margin-bottom: 14px; }
-.legal a { color: var(--accent); }
+.legal a { color: var(--accent-text); }
 .legal ul {
   list-style: disc;
   padding-left: 22px;
@@ -1356,4 +1405,14 @@ strong { color: var(--text); font-weight: 600; }
     bottom: 12px;
     max-width: none;
   }
+}
+
+/* =============================================
+   ACESSIBILIDADE: movimento reduzido
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
